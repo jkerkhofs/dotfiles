@@ -34,7 +34,6 @@
 
         { "PackageIdentifier": "AuthorSoftware.NVMWindows",        "Category": "Development",  "Name": "NVM for Windows - Node.js version manager" },
         { "PackageIdentifier": "Python.Python.3.15",               "Category": "Development",  "Name": "Python 3.15 - Python interpreter" },
-        { "PackageIdentifier": "Microsoft.DotNet.SDK.10",          "Category": "Development",  "Name": ".NET SDK 10 - .NET development kit" },
         { "PackageIdentifier": "Microsoft.DotNet.SDK.11",          "Category": "Development",  "Name": ".NET SDK 11 - .NET development kit" },
         { "PackageIdentifier": "Microsoft.WSL",                    "Category": "Development",  "Name": "WSL - Linux on Windows" },
         { "PackageIdentifier": "Docker.DockerDesktop",             "Category": "Development",  "Name": "Docker Desktop - containers" },
