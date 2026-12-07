@@ -1,8 +1,11 @@
 #Requires -Version 7.4
-param([switch] $FromProfile)
+# -Yes (-y): answer the [Y/n] prompts with Yes and update all packages without the pickers
+param([switch] $FromProfile, [Alias('y')][switch] $Yes)
 
 $ErrorActionPreference = 'Stop'
 $repoRoot = $PSScriptRoot
+# script scope: read by the update phases in UpdatePhases.ps1
+$script:assumeYes = $Yes.IsPresent
 . "$repoRoot\powershell\Setup.ps1"
 . "$repoRoot\powershell\Updates.ps1"
 . "$repoRoot\powershell\UpdatePhases.ps1"

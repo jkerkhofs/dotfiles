@@ -228,8 +228,11 @@ function f
 }
 
 # Interactive winget update: select packages to upgrade with fzf
+# -Yes (-y): update all packages without the picker
 function wup
 {
+    param([Alias('y')][switch] $Yes)
+
     try
     {
         $ignoreFile = Join-Path $repoRoot 'winget\wup-ignore.local.json'
@@ -238,7 +241,7 @@ function wup
         {
             Write-Host -ForegroundColor Green "Everything is up to date"; return
         }
-        $selected = @(Select-UpdateCandidate $candidates)
+        $selected = $Yes ? $candidates : @(Select-UpdateCandidate $candidates)
         if (!$selected)
         {
             return
@@ -283,8 +286,11 @@ function nup
 }
 
 # Interactive global npm update: select packages to upgrade with fzf
+# -Yes (-y): update all packages without the picker
 function npup
 {
+    param([Alias('y')][switch] $Yes)
+
     try
     {
         $candidates = @(Get-NpmUpdateCandidate)
@@ -292,7 +298,7 @@ function npup
         {
             Write-Host -ForegroundColor Green "Everything is up to date"; return
         }
-        $selected = @(Select-UpdateCandidate $candidates)
+        $selected = $Yes ? $candidates : @(Select-UpdateCandidate $candidates)
         if (!$selected)
         {
             return
@@ -306,9 +312,12 @@ function npup
 }
 
 # Run all dotfiles updates (PowerShell modules, winget, Neovim, npm), see update.ps1
+# -Yes (-y): answer all prompts with Yes and update all packages without the pickers
 function up
 {
-    & (Join-Path $repoRoot 'update.ps1') -FromProfile
+    param([Alias('y')][switch] $Yes)
+
+    & (Join-Path $repoRoot 'update.ps1') -FromProfile -Yes:$Yes
 }
 
 # Open notes project in vim while auto pulling/pushing from git in the background every 5 min.

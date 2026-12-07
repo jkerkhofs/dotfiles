@@ -1,4 +1,5 @@
 # script scope: run by install.ps1 and update.ps1
+# $assumeYes (set by update.ps1 -Yes) skips the [Y/n] prompts and the pickers
 $script:updatePhases = @(
     New-SetupPhase 'PowerShell module updates' {
         foreach ($module in $powerShellModules)
@@ -30,7 +31,7 @@ $script:updatePhases = @(
         }
     }
     New-SetupPhase 'winget updates' {
-        if (!(Read-YesNo 'Update winget packages?'))
+        if (!($assumeYes -or (Read-YesNo 'Update winget packages?')))
         {
             Write-Result SKIP 'winget packages' 'skipped'
         }
@@ -44,7 +45,7 @@ $script:updatePhases = @(
             }
             else
             {
-                $selected = @(Select-UpdateCandidate $candidates)
+                $selected = $assumeYes ? $candidates : @(Select-UpdateCandidate $candidates)
                 if (!$selected)
                 {
                     Write-Result SKIP 'winget packages' 'nothing selected'
@@ -67,7 +68,7 @@ $script:updatePhases = @(
         }
     }
     New-SetupPhase 'Neovim update' {
-        if (!(Read-YesNo 'Update Neovim plugins and tooling? Close Neovim first'))
+        if (!($assumeYes -or (Read-YesNo 'Update Neovim plugins and tooling? Close Neovim first')))
         {
             Write-Result SKIP 'UpdateAll' 'skipped'
         }
@@ -89,7 +90,7 @@ $script:updatePhases = @(
         }
     }
     New-SetupPhase 'npm updates' {
-        if (!(Read-YesNo 'Update global npm packages?'))
+        if (!($assumeYes -or (Read-YesNo 'Update global npm packages?')))
         {
             Write-Result SKIP 'npm packages' 'skipped'
         }
@@ -102,7 +103,7 @@ $script:updatePhases = @(
             }
             else
             {
-                $selected = @(Select-UpdateCandidate $candidates)
+                $selected = $assumeYes ? $candidates : @(Select-UpdateCandidate $candidates)
                 if (!$selected)
                 {
                     Write-Result SKIP 'npm packages' 'nothing selected'
